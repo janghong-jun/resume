@@ -1,0 +1,145 @@
+:root {
+  --vp-layout-max-width: 1440px;
+  --resume-border: var(--vp-c-divider);
+  --vp-font-family-base: --vp-font-family-mono;
+}
+.container {
+  max-width: 100% !important;
+}
+
+.VPDoc.has-aside .content-container {
+  max-width: 1100px;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.vp-doc > *:first-child {
+  margin-top: 0;
+}
+
+.vp-doc h1 {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--resume-border);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.vp-doc h1 ~ h1 {
+  margin-top: 48px;
+}
+
+.vp-doc h2 {
+  margin: 32px 0 12px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.vp-doc h1 + h2 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-doc hr + h2 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-doc h3 {
+  margin: 30px 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.vp-doc p {
+  margin: 10px 0;
+}
+
+.vp-doc blockquote {
+  margin: 20px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--vp-c-brand);
+  border-radius: 4px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--resume-border);
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.vp-doc li {
+  margin: 0;
+}
+
+.vp-doc li + li {
+  margin-top: 0;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 24px 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--resume-border);
+  text-align: left;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+}
+
+.vp-doc img {
+  border-radius: 8px;
+}
+
+.VPDocAside {
+  font-size: 14px;
+}
+
+.VPDocAsideOutline {
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+@media (max-width: 960px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 100%;
+  }
+
+  .vp-doc h1 {
+    font-size: 30px;
+  }
+
+  .vp-doc h2 {
+    font-size: 20px;
+  }
+}
+
+details summary {
+  cursor: pointer;
+}
+.VPDoc:not(.has-sidebar) .content,
+.VPDoc:not(.has-sidebar) .container,
+.VPDoc.has-aside .content-container {
+  max-width: 100% !important;
+}
