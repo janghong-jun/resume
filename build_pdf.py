@@ -217,29 +217,61 @@ INTRO = (
     "하루 평균 6~8페이지, 집중 작업 시 최대 20~30페이지를 개발해 왔으며, 최근에는 **React 19·TypeScript 기반 개발환경과 디자인 시스템** 구성 및 **AI 협업 기반 개인 사이드 프로젝트·배포 자동화** 경험을 쌓고 있습니다.",
 )
 
+
 SIDE_PROJECTS = (
-    ("Routine Challenger – 루틴 관리 웹·Android 앱", "개인 사이드 프로젝트 · AI 협업 개발 · APK 빌드 완료", (
-        "일상 루틴 실천과 성취를 게임화한 개인 서비스로 루틴 등록, 난이도·반복 설정, 일별 실천 관리 기능 구현",
-        "루틴 실천에 따른 경험치(EXP) 적립 및 타이틀 성장 시스템, 휴식일 규칙, 통계 및 ECharts 기반 차트 기능 구현",
-        "별도의 백엔드 서버 없이 IndexedDB 로컬 저장 구조 설계 및 JSON 내보내기·가져오기로 백업·복원 구현",
-        "Redux Toolkit 상태 관리, 기능별 패키지 분리, Turborepo 모노레포 구조 구성 및 Vitest 테스트 환경 적용",
-        "모바일 웹 접근성 2.2 및 앱 접근성 2.2 지원을 고려한 UI 구현과 라이트·다크 테마 전환 다크 모드 구현",
-        "Capacitor 기반 Android WebView 하이브리드 앱 확장, 노치·상태 표시줄 Safe Area 대응, 뒤로 가기·앱 종료 처리, 스플래시 화면 구현 및 Android APK 빌드 완료",
-        "AI로 생성한 코드를 직접 실행·검수·테스트해 오류·예외를 확인하고 UI 동작·표현·세부 인터랙션을 수정·보완하며 일정·이슈·의사결정·변경 이력을 문서로 기록·관리",
-        "기술 스택: Next.js · React · TypeScript · Redux Toolkit · ECharts · IndexedDB · JSON Import/Export · pnpm · Turborepo · Vitest · Capacitor · Android Studio",
-    )),
-    ("온라인 이력서 웹사이트 구축", "개인 사이드 프로젝트 · VitePress · GitHub Actions/Pages", (
-        "Markdown을 원본 콘텐츠로 사용해 이력서 내용을 작성·관리하는 구조 설계 및 VitePress 정적 웹사이트 구축",
-        "pnpm 기반 패키지 관리 및 Prettier 코드 포맷팅 환경 구성",
-        "GitHub Actions와 GitHub Pages를 이용한 빌드·배포 자동화 구성",
-        "AI를 활용해 코드 작성, 오류 분석, CI/CD 워크플로 검토 및 개선",
-        "결과물: https://janghong-jun.github.io/resume/ | 소스: https://github.com/janghong-jun/resume",
-    )),
-    ("Python 기반 PDF 이력서 자동 생성", "개인 사이드 프로젝트 · 문서 자동화 파이프라인", (
-        "이력서 콘텐츠를 바탕으로 PDF 출력물을 생성하는 Python 스크립트 개발",
-        "반복적인 문서 편집 및 PDF 출력 과정을 코드로 실행할 수 있도록 구성하고 내용 변경 후 재빌드 흐름 마련",
-        "AI를 활용해 코드 작성, 오류 분석 및 출력 결과 개선",
-    )),
+    (
+        "Routine Challenger – 루틴 관리 웹·Android 앱",
+        "개인 사이드 프로젝트 · AI 협업 개발 · Android APK 빌드 완료",
+        (
+            "일상 루틴 실천과 성취를 게임화한 개인 서비스로 루틴 등록, 난이도·반복 설정, 일별 실천 관리 기능 구현",
+            "루틴 실천에 따른 경험치(EXP) 적립 및 타이틀 성장 시스템, 휴식일 규칙, 통계 및 ECharts 기반 차트 기능 구현",
+            "별도의 백엔드 서버 없이 IndexedDB 기반 로컬 데이터 저장 구조 설계 및 JSON 내보내기·가져오기를 통한 백업·복원 구현",
+            "Redux Toolkit 상태 관리, 기능별 패키지 분리, Turborepo 모노레포 구조 구성 및 Vitest 테스트 환경 적용",
+            "모바일 웹 접근성 2.2 및 앱 접근성 2.2를 고려한 UI 구현과 라이트·다크 테마 전환 지원",
+            "Capacitor 기반 Android WebView 하이브리드 앱 구성",
+            "Android Safe Area, 상태 표시줄, 뒤로 가기, 앱 종료, 스플래시 화면 등 네이티브 환경 대응",
+            "Android Studio를 이용한 APK 빌드 및 실행 환경 구성",
+            "AI가 생성한 코드를 직접 실행·검수·테스트하고 오류와 예외 상황을 확인해 UI 동작과 세부 인터랙션 개선",
+            "개발 일정, 주요 이슈, 기술적 의사결정 및 변경 이력을 프로젝트 문서로 관리",
+            "기술 스택: React · Next.js · TypeScript · Redux Toolkit · ECharts · IndexedDB · JSON Import/Export · pnpm · Turborepo · Vitest · Capacitor · Android Studio",
+        ),
+        (
+            ("GitHub 소스 코드", "https://github.com/janghong-jun/RoutineChallenger"),
+            ("Routine Challenger", "https://janghong-jun.github.io/RoutineChallenger/"),
+        ),
+    ),
+    (
+        "온라인 이력서 웹사이트 구축",
+        "개인 사이드 프로젝트 · VitePress · GitHub Actions / Pages",
+        (
+            "Markdown을 원본 콘텐츠로 사용해 이력서 내용을 작성·관리하는 구조 설계",
+            "VitePress 기반 정적 웹사이트 구축 및 페이지 구성",
+            "pnpm 기반 패키지 관리 및 Prettier 코드 포맷팅 환경 구성",
+            "GitHub Actions와 GitHub Pages를 이용한 빌드·배포 자동화",
+            "AI를 활용한 코드 작성, 오류 분석, CI/CD 워크플로 검토 및 개선",
+            "콘텐츠 수정부터 빌드·배포까지 반복 가능한 관리 구조 구축",
+        ),
+        (
+            ("GitHub 소스 코드", "https://github.com/janghong-jun/resume"),
+            ("온라인 이력서", "https://janghong-jun.github.io/resume/"),
+        ),
+    ),
+    (
+        "Python 기반 PDF 이력서 자동 생성",
+        "개인 사이드 프로젝트 · 문서 자동화 파이프라인",
+        (
+            "Python을 활용해 입사지원서, 상세경력기술서, 포트폴리오, 자기소개서 PDF 생성 자동화",
+            "문서별 콘텐츠와 출력 구조를 분리해 여러 종류의 PDF를 독립적으로 생성할 수 있도록 설계",
+            "HTML/CSS 기반 레이아웃과 WeasyPrint를 이용한 PDF 출력 환경 구성",
+            "명령행 인자를 활용해 원하는 문서만 선택적으로 생성할 수 있도록 구현",
+            "반복적인 문서 편집과 PDF 출력 과정을 자동화하고 내용 변경 후 재빌드할 수 있는 구조 마련",
+            "AI를 활용한 코드 작성, 오류 분석, 출력 결과 검수 및 개선",
+            "기술 스택: Python · HTML · CSS · WeasyPrint",
+        ),
+        (
+            ("GitHub 소스 코드", "https://github.com/janghong-jun/resume"),
+        ),
+    ),
 )
 
 AI_COLLABORATION = (
@@ -909,6 +941,18 @@ table.improve-table th:nth-child(4) { width: 30%; }
   font-weight: 700;
   color: #2878e5;
 }
+.side-links {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid #d7e5f2;
+    font-size: 7pt;
+    font-weight: 700;
+}
+
+.side-links a {
+    color: #2878e5;
+    text-decoration: underline;
+}
 
 @media screen {
   body { max-width: 176mm; margin: 14px auto; padding: 0 8px; background: #fff; }
@@ -1116,22 +1160,40 @@ def site_link() -> str:
     return f"<a href='{esc(SITE_URL)}'>{esc(SITE_LABEL)}</a>"
 
 
+
 def ai_and_side_section(title: str = "개인 사이드 프로젝트 및 AI 협업 개발") -> str:
     cards = []
-    for proj_title, meta, items in SIDE_PROJECTS:
+
+    for proj_title, meta, items, links in SIDE_PROJECTS:
+        link_html = " · ".join(
+            f"<a href='{esc(url)}'>{esc(label)}</a>"
+            for label, url in links
+        )
+
         cards.append(
             "<article class='card'><div class='head'>"
-            f"<div class='name'>▶ {esc(proj_title)}</div><div class='date'>{esc(meta)}</div></div>"
-            f"{ul(items)}</article>"
+            f"<div class='name'>▶ {esc(proj_title)}</div>"
+            f"<div class='date'>{esc(meta)}</div></div>"
+            f"{ul(items)}"
+            f"<div class='side-links'>{link_html}</div>"
+            "</article>"
         )
+
     collab_box = (
         "<div class='ai-highlight'>"
-        "<div class='ai-lead'>AI 협업 개발 방식 — 실무 13년 이상 UI 개발 경험을 바탕으로 기획·디자인·검수·테스트·개선 주도</div>"
+        "<div class='ai-lead'>"
+        "AI 협업 개발 방식 — 실무 13년 이상 UI 개발 경험을 바탕으로 "
+        "기획·디자인·검수·테스트·개선 주도"
+        "</div>"
         + ul(AI_COLLABORATION)
         + "</div>"
     )
-    return sec(title, collab_box + "".join(cards), extra_cls="ai-page")
 
+    return sec(
+        title,
+        collab_box + "".join(cards),
+        extra_cls="ai-page",
+    )
 
 def application_cover() -> str:
     """입사지원서 전용 표지."""
