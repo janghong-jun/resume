@@ -214,7 +214,7 @@ INTRO = (
     "금융·보험·공공·기업·게임 등 다양한 산업 분야에서 **40건 이상의 SI 프로젝트**를 수행한 Frontend UI Developer입니다. HTML/CSS 기반 웹 퍼블리싱으로 경력을 시작해 React·TypeScript·Vue 기반 UI 개발까지 업무 영역을 확장했습니다.",
     "프로젝트 초기 개발환경 구성부터 공통 컴포넌트 설계, 복잡한 업무 화면 구현, UI 품질 관리와 웹 접근성 검수까지 UI 개발 전반을 수행해 왔습니다. 반복되는 업무 UI를 재사용 가능한 컴포넌트로 구조화하고, 데이터와 화면 처리 로직을 분리해 확장성과 유지보수성을 높이는 데 강점이 있습니다.",
     "한화생명 공통 컴포넌트 37종 설계·구현 및 WBS 대비 약 1개월 반 일정 단축 기여, 신한라이프 337개 화면 공통 UI 가이드 적용, 하나은행 인력 공백 채널 250개 화면 인수 등 실무 현장 대응 경험을 보유하고 있습니다.",
-    "하루 평균 6~8페이지, 집중 작업 시 최대 20~30페이지를 개발해 왔으며, 최근에는 **React 19·TypeScript 기반 개발환경과 디자인 시스템** 구성 및 **AI 협업 기반 개인 사이드 프로젝트·배포 자동화** 경험을 쌓고 있습니다.",
+    "하루 평균 6~8페이지, 집중 작업 시 최대 20~30페이지를 개발해 왔으며, 최근에는 **React·TypeScript 기반 개발환경과 디자인 시스템** 구성 및 **AI 협업 기반 개인 사이드 프로젝트·배포 자동화** 경험을 쌓고 있습니다.",
 )
 
 
@@ -357,7 +357,7 @@ COMPETENCIES = (
 
 STACK = (
     ("AI 협업·자동화", "AI 기반 요구사항 정리·코드 검수·오류 분석·문서화, GitHub Actions, GitHub Pages, VitePress, pnpm, Turborepo"),
-    ("UI 개발", "React (React 19 포함), Next.js, TypeScript, JavaScript, Vue, Thymeleaf"),
+    ("UI 개발", "React, Next.js, TypeScript, JavaScript, Vue, Thymeleaf"),
     ("스타일링", "CSS3, SCSS Modules, Tailwind CSS, 다크 모드 대응"),
     ("UI 라이브러리", "Radix UI, Vuetify"),
     ("컴포넌트·라우팅", "Storybook, TanStack Router"),

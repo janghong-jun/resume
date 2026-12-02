@@ -10,7 +10,7 @@
 
 한화생명 프로젝트에서는 공통 컴포넌트 37종을 설계·구현하고 개발 기반을 선제적으로 마련해 WBS 대비 약 1개월 반의 일정 단축에 기여했습니다. 신한라이프에서는 337개 화면에 공통 UI 가이드를 적용했으며, 하나은행에서는 인력 공백이 발생한 채널의 250개 화면을 인수해 개발 연속성을 확보했습니다.
 
-UI 파트 단독 수행 경험을 바탕으로 화면 구현부터 품질 검수까지 독립적으로 진행할 수 있으며, 하루 평균 6~8페이지, 집중 작업 시 최대 20~30페이지를 개발해 왔습니다. 최근에는 React 19·TypeScript 기반 개발환경과 디자인 시스템을 구성하고, AI를 활용한 개인 프로젝트 및 CI/CD 배포 자동화 경험도 쌓고 있습니다.
+UI 파트 단독 수행 경험을 바탕으로 화면 구현부터 품질 검수까지 독립적으로 진행할 수 있으며, 하루 평균 6~8페이지, 집중 작업 시 최대 20~30페이지를 개발해 왔습니다. 최근에는 React·TypeScript 기반 개발환경과 디자인 시스템을 구성하고, AI를 활용한 개인 프로젝트 및 CI/CD 배포 자동화 경험도 쌓고 있습니다.
 
 ---
 
@@ -223,7 +223,7 @@ AI가 구현 작업의 상당 부분을 담당하더라도 결과물을 그대�
 **주요 업무**
 
 - 융자모바일 UI 개발 단독 수행 (프로젝트 초기 세팅부터 실무 UI 개발까지)
-- React 19·TypeScript·Vite·pnpm 기반 개발환경 구성
+- React·TypeScript·Vite·pnpm 기반 개발환경 구성
 - TanStack Router 기반 라우팅 및 Storybook 기반 컴포넌트 관리 환경 구성
 - 디자인 시스템 재구성 및 공통 컴포넌트 37종 설계·구현
 - 검색·분류 선택 등 업무 로직 포함 컴포넌트 7종 구현
@@ -241,7 +241,7 @@ AI가 구현 작업의 상당 부분을 담당하더라도 결과물을 그대�
 - WBS 기준 개발 일정 약 1개월 반 단축에 기여
 - 프로젝트 전체 파일 기준 Lighthouse Accessibility 100점 달성
 
-**🛠 기술** React 19 · TypeScript · Vite · pnpm · TanStack Router · Radix UI · Tailwind CSS · SCSS Modules · Storybook · ESLint · Lighthouse
+**🛠 기술** React · TypeScript · Vite · pnpm · TanStack Router · Radix UI · Tailwind CSS · SCSS Modules · Storybook · ESLint · Lighthouse
 
 ### ▶ 경기도교육청 하이코칭시스템 구축
 
