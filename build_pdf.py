@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-장홍준 입사지원서 / 상세경력기술서 / 포트폴리오 / 자기소개서 PDF 빌드 스크립트
-온라인 이력서 https://janghong-jun.github.io/resume/ 기준 콘텐츠 동기화
+장홍준 입사지원서 / 상세경력기술서 / 자기소개서 / 통합본 PDF 빌드 스크립트
+온라인 이력서 https://janghong-jun.github.io/resume/ 기준 콘텐츠 동기화 및 최종본 구성
 
 사용법
     pip install weasyprint
     python build_pdf.py
     python build_pdf.py --only application
     python build_pdf.py --only career_detail
-    python build_pdf.py --only portfolio
     python build_pdf.py --only cover_letter
+    python build_pdf.py --only integrated
     python build_pdf.py --out ./dist
 
 PDF만 생성하며 HTML 중간 파일은 저장하지 않습니다.
@@ -27,7 +27,7 @@ from pathlib import Path
 
 NAME = "장홍준"
 ROLE = "Frontend UI Developer"
-TAGLINE = "React · Next.js · TypeScript · Vue · Web Accessibility"
+TAGLINE = "React · Next.js · TypeScript · Vue · Web Accessibility · AI-Assisted Development"
 SITE_URL = "https://janghong-jun.github.io/resume/"
 SITE_LABEL = "janghong-jun.github.io/resume"
 YEARS_LABEL = "13년 이상"
@@ -214,149 +214,156 @@ INTRO = (
     "금융·보험·공공·기업·게임 등 다양한 산업 분야에서 **40건 이상의 SI 프로젝트**를 수행한 Frontend UI Developer입니다. HTML/CSS 기반 웹 퍼블리싱으로 경력을 시작해 React·TypeScript·Vue 기반 UI 개발까지 업무 영역을 확장했습니다.",
     "프로젝트 초기 개발환경 구성부터 공통 컴포넌트 설계, 복잡한 업무 화면 구현, UI 품질 관리와 웹 접근성 검수까지 UI 개발 전반을 수행해 왔습니다. 반복되는 업무 UI를 재사용 가능한 컴포넌트로 구조화하고, 데이터와 화면 처리 로직을 분리해 확장성과 유지보수성을 높이는 데 강점이 있습니다.",
     "한화생명 공통 컴포넌트 37종 설계·구현 및 WBS 대비 약 1개월 반 일정 단축 기여, 신한라이프 337개 화면 공통 UI 가이드 적용, 하나은행 인력 공백 채널 250개 화면 인수 등 실무 현장 대응 경험을 보유하고 있습니다.",
-    "하루 평균 6~8페이지, 집중 작업 시 최대 20~30페이지를 개발해 왔으며, 최근에는 **React·TypeScript 기반 개발환경과 디자인 시스템** 구성 및 **AI 협업 기반 개인 사이드 프로젝트·배포 자동화** 경험을 쌓고 있습니다.",
+    "최근에는 **Next.js·React·TypeScript·Turborepo 기반 'Routine Challenger' 웹·Android 앱**을 기획부터 APK 빌드까지 완주하며, **AI를 단순 코드 생성기가 아닌 개발 파트너로 활용해 방향 설계·검증·품질 책임을 주도하는 워크플로**를 실전으로 증명하고 있습니다.",
 )
 
-
-SIDE_PROJECTS = (
+ROUTINE_CHALLENGER = (
+    "Routine Challenger – 루틴 관리 웹·Android 하이브리드 앱",
+    "핵심 개인 사이드 프로젝트 · 기획·설계·AI 협업 개발·검증·Android APK 빌드 완료",
+    "일상 루틴 실천과 성취를 게임화한 서비스로, 13년 이상 실무 UI 개발 경험을 바탕으로 요구사항 정의·아키텍처 설계·품질 검수·Android 네이티브 대응까지 전 과정을 주도했습니다.",
     (
-        "Routine Challenger – 루틴 관리 웹·Android 앱",
-        "개인 사이드 프로젝트 · AI 협업 개발 · Android APK 빌드 완료",
-        (
-            "일상 루틴 실천과 성취를 게임화한 개인 서비스로 루틴 등록, 난이도·반복 설정, 일별 실천 관리 기능 구현",
-            "루틴 실천에 따른 경험치(EXP) 적립 및 타이틀 성장 시스템, 휴식일 규칙, 통계 및 ECharts 기반 차트 기능 구현",
-            "별도의 백엔드 서버 없이 IndexedDB 기반 로컬 데이터 저장 구조 설계 및 JSON 내보내기·가져오기를 통한 백업·복원 구현",
-            "Redux Toolkit 상태 관리, 기능별 패키지 분리, Turborepo 모노레포 구조 구성 및 Vitest 테스트 환경 적용",
-            "모바일 웹 접근성 2.2 및 앱 접근성 2.2를 고려한 UI 구현과 라이트·다크 테마 전환 지원",
-            "Capacitor 기반 Android WebView 하이브리드 앱 구성",
-            "Android Safe Area, 상태 표시줄, 뒤로 가기, 앱 종료, 스플래시 화면 등 네이티브 환경 대응",
-            "Android Studio를 이용한 APK 빌드 및 실행 환경 구성",
-            "AI가 생성한 코드를 직접 실행·검수·테스트하고 오류와 예외 상황을 확인해 UI 동작과 세부 인터랙션 개선",
-            "개발 일정, 주요 이슈, 기술적 의사결정 및 변경 이력을 프로젝트 문서로 관리",
-            "기술 스택: React · Next.js · TypeScript · Redux Toolkit · ECharts · IndexedDB · JSON Import/Export · pnpm · Turborepo · Vitest · Capacitor · Android Studio",
-        ),
-        (
-            ("GitHub 소스 코드", "https://github.com/janghong-jun/RoutineChallenger"),
-            ("Routine Challenger", "https://janghong-jun.github.io/RoutineChallenger/"),
-        ),
+        "루틴 등록, 난이도 및 반복 설정, 일별 실천 관리, 휴식일 규칙, 경험치(EXP) 적립 및 타이틀 성장 시스템 구현",
+        "ECharts 기반 실천 통계 시각화 및 라이트·다크 테마 전환(다크 모드) 지원",
+        "별도 백엔드 서버 없이 IndexedDB 기반 로컬 데이터 저장 구조 설계 및 JSON 내보내기·가져오기 백업·복원 구현",
+        "Redux Toolkit 상태 관리, 기능별 패키지 분리, Turborepo 모노레포 구조 구성 및 Vitest 테스트 환경 적용",
+        "모바일 웹 접근성 2.2 및 앱 접근성 2.2 기준을 고려한 시맨틱 UI 구현",
+        "Capacitor 기반 Android WebView 하이브리드 앱 구성 및 Android Studio를 이용한 APK 빌드·실행 검증",
+        "노치·상태 표시줄 안전 영역(Safe Area), 뒤로 가기 동작, 앱 종료 처리, 스플래시 화면 등 네이티브 환경 대응",
+        "AI가 생성한 코드를 그대로 수용하지 않고 직접 실행·검수·테스트하여 오류와 예외 상황을 잡고 UI 세부 인터랙션 보완",
+        "개발 일정, 주요 이슈, 원인 및 해결 과정, 기술적 의사결정과 변경 히스토리를 프로젝트 문서로 체계적 기록·관리",
     ),
+    ("Next.js", "React", "TypeScript", "Redux Toolkit", "ECharts", "IndexedDB", "JSON Import/Export", "pnpm", "Turborepo", "Vitest", "Capacitor", "Android Studio"),
+    (
+        ("서비스 웹 배포", "https://janghong-jun.github.io/RoutineChallenger/"),
+        ("GitHub 소스 코드", "https://github.com/janghong-jun/RoutineChallenger"),
+    ),
+)
+
+OTHER_SIDE_PROJECTS = (
     (
         "온라인 이력서 웹사이트 구축",
-        "개인 사이드 프로젝트 · VitePress · GitHub Actions / Pages",
+        "개인 사이드 프로젝트 · Markdown 콘텐츠 구조화 · VitePress · GitHub Actions / Pages",
+        "Markdown을 원본 데이터로 분리해 이력서 콘텐츠를 유지보수하고, GitHub Actions를 통해 빌드·배포가 자동 실행되는 정적 웹사이트를 구축했습니다.",
         (
             "Markdown을 원본 콘텐츠로 사용해 이력서 내용을 작성·관리하는 구조 설계",
-            "VitePress 기반 정적 웹사이트 구축 및 페이지 구성",
+            "VitePress 기반 정적 웹사이트 구축 및 반응형 페이지 구성",
             "pnpm 기반 패키지 관리 및 Prettier 코드 포맷팅 환경 구성",
-            "GitHub Actions와 GitHub Pages를 이용한 빌드·배포 자동화",
+            "GitHub Actions와 GitHub Pages를 이용한 CI/CD 빌드·배포 자동화 구성",
             "AI를 활용한 코드 작성, 오류 분석, CI/CD 워크플로 검토 및 개선",
-            "콘텐츠 수정부터 빌드·배포까지 반복 가능한 관리 구조 구축",
         ),
+        ("Markdown", "VitePress", "pnpm", "Prettier", "GitHub Actions", "GitHub Pages"),
         (
-            ("GitHub 소스 코드", "https://github.com/janghong-jun/resume"),
             ("온라인 이력서", "https://janghong-jun.github.io/resume/"),
+            ("GitHub 소스 코드", "https://github.com/janghong-jun/resume"),
         ),
     ),
     (
-        "Python 기반 PDF 이력서 자동 생성",
-        "개인 사이드 프로젝트 · 문서 자동화 파이프라인",
+        "Python 기반 PDF 이력서 자동 생성 파이프라인",
+        "개인 사이드 프로젝트 · Python · HTML/CSS · WeasyPrint 문서 자동화",
+        "온라인 이력서 데이터와 동기화된 입사지원서·상세경력기술서·자기소개서·통합본 PDF를 명령행 한 번으로 독립 생성하는 자동화 파이프라인을 구현했습니다.",
         (
-            "Python을 활용해 입사지원서, 상세경력기술서, 포트폴리오, 자기소개서 PDF 생성 자동화",
-            "문서별 콘텐츠와 출력 구조를 분리해 여러 종류의 PDF를 독립적으로 생성할 수 있도록 설계",
-            "HTML/CSS 기반 레이아웃과 WeasyPrint를 이용한 PDF 출력 환경 구성",
-            "명령행 인자를 활용해 원하는 문서만 선택적으로 생성할 수 있도록 구현",
-            "반복적인 문서 편집과 PDF 출력 과정을 자동화하고 내용 변경 후 재빌드할 수 있는 구조 마련",
-            "AI를 활용한 코드 작성, 오류 분석, 출력 결과 검수 및 개선",
-            "기술 스택: Python · HTML · CSS · WeasyPrint",
+            "문서별 콘텐츠와 출력 레이아웃 구조를 분리해 여러 종류의 PDF를 독립적으로 생성하도록 설계",
+            "HTML/CSS 기반 인쇄 레이아웃과 WeasyPrint를 이용한 고품질 PDF 출력 환경 구성",
+            "명령행 인자(--only)를 활용해 원하는 문서만 선택적으로 생성할 수 있도록 구현",
+            "AI를 활용한 코드 작성, 레이아웃 오류 분석, 출력 결과 검수 및 개선",
         ),
+        ("Python", "HTML", "CSS", "WeasyPrint"),
         (
             ("GitHub 소스 코드", "https://github.com/janghong-jun/resume"),
         ),
     ),
 )
 
-AI_COLLABORATION = (
-    "실무 경험을 바탕으로 프로젝트 목적·요구사항·필요 기능 및 UI 방향 정리",
-    "코드 작성과 기능 구현의 상당 부분은 AI를 활용해 진행하되 결과물을 그대로 수용하지 않고 직접 검토·확인",
-    "실행 테스트를 통해 오류와 예외 상황을 확인하고 UI 동작·표현·세부 인터랙션을 직접 수정·보완",
-    "개발 일정, 주요 이슈, 해결 과정, 기술적 의사결정 및 변경 이력을 프로젝트 문서에 최대한 기록·관리",
-    "테스트, 빌드, 배포 자동화 및 Android 앱 패키징 결과까지 검증하며 완성도 개선",
+AI_PRINCIPLES = (
+    (
+        "1. 기획·요구사항·방향 정의 주도",
+        "산출물은 AI가 만들 수 있지만 무엇을 왜 만들지는 사람이 정의합니다. 13년 실무 경험을 바탕으로 프로젝트 목적, 사용자 흐름, 데이터 구조, UI 방향을 먼저 명확히 설계합니다.",
+    ),
+    (
+        "2. 결과물 무비판 수용 배제 및 철저한 검증",
+        "AI가 생성한 코드와 설정을 그대로 쓰지 않고 직접 실행·테스트합니다. 예외 상황과 엣지 케이스를 찾아내고 UI 동작·표현·세부 인터랙션을 직접 수정·보완합니다.",
+    ),
+    (
+        "3. 전체 개발 프로세스 기반의 품질 책임",
+        "요구사항 정의부터 설계·구현·테스트·배포·APK 패키징까지 전체 라이프사이클을 경험한 노하우로 각 단계의 리스크를 예측하고 서비스 품질에 끝까지 책임을 집니다.",
+    ),
+    (
+        "4. 의사결정과 변경 이력의 문서화",
+        "AI 협업 과정에서 속도에 매몰되지 않도록 개발 일정, 주요 이슈, 원인 및 해결 과정, 기술적 의사결정과 변경 히스토리를 문서로 남겨 재현 가능한 자산으로 관리합니다.",
+    ),
+    (
+        "5. 메타인지를 통한 역량 확장과 소통 보완",
+        "새로운 기술 영역에서는 전체 흐름을 파악한 뒤 AI로 학습·구현 속도를 높이고, 생각이나 의도를 글로 구조화할 때도 AI를 도구로 활용해 팀원과의 커뮤니케이션 정확도를 높입니다.",
+    ),
 )
 
 COMPETENCIES = (
     ("프론트엔드 UI 개발", (
-        "React·TypeScript·Vue 기반 UI 개발 및 화면 구현",
+        "React·Next.js·TypeScript·Vue 기반 UI 개발 및 화면 구현",
         "검색·분류 선택 등 업무 기능을 포함한 공통 컴포넌트 설계 및 개발",
         "데이터와 UI 로직을 분리한 재사용 가능한 컴포넌트 구조 설계",
-        "Props 기반 컴포넌트 제어 및 상태 관리",
-        "Vite·pnpm·ESLint·Prettier 기반 프로젝트 초기 개발환경 구성",
+        "Props 기반 컴포넌트 제어 및 Redux Toolkit 상태 관리",
+        "Vite·pnpm·Turborepo·ESLint·Prettier 기반 프로젝트 초기 개발환경 구성",
         "TanStack Router 기반 라우팅 및 Storybook 기반 컴포넌트 문서화 환경 구성",
         "기존 코드 분석 및 리팩토링을 통한 UI 코드 품질 관리",
-        "보험·증권 서비스의 차트 솔루션 분석 및 디자인에 맞춘 커스텀 구현 지원",
-        "커스텀 차트의 화면 적용을 위한 개발 가이드 제공",
+        "ECharts·rMate Chart 등 차트 솔루션 분석 및 커스텀 구현·가이드 제공",
     )),
     ("공통 컴포넌트 및 개발환경 구성", (
         "프로젝트 초기 UI 개발환경 및 화면 구조 구성",
         "공통 컴포넌트 설계·개발 및 재사용 구조 구현",
         "반복되는 UI 기능을 공통 컴포넌트로 전환해 화면별 중복 구현을 줄이는 구조 설계",
         "UI 개발 가이드 및 공통 구현 기준 작성",
-        "프로젝트 환경에 맞는 개발 도구 및 라이브러리 구성",
-        "Storybook 기반 컴포넌트 관리 및 디자인 시스템 구성",
+        "Storybook 기반 컴포넌트 관리 및 디자인 시스템(ODS) 구성",
+        "GitHub Actions·GitHub Pages 기반 CI/CD 빌드·배포 자동화",
     )),
-    ("웹 접근성 및 반응형 UI", (
+    ("웹 접근성 및 반응형·하이브리드 UI", (
         "KWCAG 2.2 기반 시맨틱 마크업 및 키보드·스크린리더 대응",
         "모바일 웹 접근성 2.2 및 앱 접근성 2.2 대응 경험",
-        "웹 접근성 기준 준수 및 접근성 품질 검수",
-        "웹 접근성 인증 심사 대응 및 인증 마크 획득 경험",
-        "Lighthouse 기반 웹 접근성 진단 및 개선, 점검 결과 문서화",
+        "웹 접근성 인증 심사 대응 및 인증 마크 획득 경험 (동양생명)",
+        "Lighthouse 기반 웹 접근성 100점 달성 및 점검 결과 문서화",
         "KRDS 적용 공공 서비스 및 반응형·모바일 웹 구현",
-        "크로스 브라우징 및 웹 표준 준수",
-        "이미지 최적화와 프로젝트 구조에 맞는 기능 구현을 통한 불필요한 리소스 로드 최소화",
+        "Capacitor 기반 Android WebView 앱 구성 및 Safe Area·네이티브 동작 대응",
         "다양한 기기·브라우저에서 발생하는 UI 결함 분석 및 호환성 개선",
+    )),
+    ("AI 협업 개발 및 문제 해결", (
+        "실무 도메인 이해를 바탕으로 AI에게 명확한 요구사항과 아키텍처 기준 제시",
+        "AI 생성 코드의 실행 테스트, 예외 상황 검증 및 UI 세부 품질 직접 보완",
+        "개발 일정·주요 이슈·기술적 의사결정의 체계적 문서화",
+        "낯선 기술 스택에서도 전체 시스템 흐름을 파악해 빠르게 프로토타이핑 및 상용화",
+        "Python·WeasyPrint 등 자동화 스크립트를 활용한 반복 업무 프로세스 개선",
     )),
     ("다국어·다국가 UI 대응", (
         "i18n 기반 다국어·다국가 서비스 UI 구현",
-        "언어 전환 및 다국어 텍스트 처리",
-        "한글·영문 혼합, 이모지 등 다양한 문자 조합 대응",
+        "언어 전환 및 다국어 텍스트 처리, 한글·영문 혼합·이모지 대응",
         "언어별 텍스트 길이와 표현 차이를 고려한 UI 레이아웃 최적화",
         "삼성전자 서비스 운영 과정에서 RTL 언어를 포함한 거의 모든 언어권의 UI 대응",
         "언어별 읽기 방향과 정렬 기준 차이를 고려한 레이아웃 및 화면 구조 대응",
     )),
     ("금융·보험 도메인 UI", (
-        "은행, 생명·손해보험, 다이렉트 보험, 영업지원 시스템 UI 개발",
+        "은행, 생명·손해보험, 다이렉트 보험, 증권 AI 서비스, 영업지원 시스템 UI 개발",
         "복잡한 업무 규칙과 다양한 화면 상태를 이해하기 쉬운 UI로 구현",
         "금융 서비스 모바일 UI 개발 및 공통 UI 가이드 작성",
         "대규모 금융 프로젝트의 화면 구조 및 개발 히스토리 파악",
-        "담당 채널 업무 인수 및 개발 연속성 확보",
+        "담당 채널 업무 인수 및 개발 연속성 확보 (하나은행 250개 화면 인수)",
     )),
     ("UI 인터랙션 및 애니메이션", (
         "CSS(transition, animation)와 JavaScript를 활용한 UI 인터랙션 및 애니메이션 구현",
         "마이크로인터랙션을 활용한 UI의 생동감과 사용 경험 향상",
-        "아이콘의 움직임, 배경의 전환·움직임, 화면 구성 요소 등 시각적 연출 중심의 모션 구현",
         "게임 브랜드 사이트·프로모션·이벤트 페이지에서 서비스 콘셉트에 맞춘 시각 효과와 모션 개발",
-        "사용자 행동 및 UI 상태 변화에 따른 인터랙션 설계와 구현",
         "재사용 가능한 애니메이션 인터랙션 공통 컴포넌트 구현 (한화생명)",
-        "LLM 입력 상황별 인터랙션 UI 구현 (미래에셋증권 AI Multi Agent)",
+        "LLM 입력 상황(대기·스트리밍·오류·입력 중)별 인터랙션 UI 구현 (미래에셋증권)",
     )),
-    ("UI 파트 단독 수행 및 개발 가이드", (
-        "UI 파트 단독 수행 및 화면 개발 전반 담당",
-        "프로젝트 초기 UI 개발환경 및 화면 구조 구성",
-        "공통 UI 가이드 및 개발 기준 작성",
-        "웹 접근성·UI 품질 검수 및 UI 구현 가이드 제공",
-        "담당 UI 영역의 작업 범위 및 일정 관리",
-        "프로젝트 참여자 대상 UI 구현 관련 기술 지원",
+    ("UI 파트 단독 수행 및 일정 관리", (
+        "UI 파트 단독 수행 및 화면 구현부터 품질 검수까지 독립적 완수",
+        "하루 평균 6~8페이지, 집중 작업 시 하루 최대 20~30페이지 개발 생산성",
         "백엔드 개발자 대상 데이터 바인딩 및 UI 연동 가이드 제공",
-    )),
-    ("화면 개발 생산성 및 일정 관리", (
-        "하루 평균 6~8페이지, 집중 작업 시 하루 최대 20~30페이지 개발",
-        "다수의 화면을 동시에 진행하는 SI 프로젝트의 작업 범위 및 우선순위 관리",
-        "UI 파트 단독 수행 시 화면 구현부터 품질 검수까지 독립적으로 진행",
-        "공통 컴포넌트와 UI 가이드를 활용해 반복 구현을 줄이고 화면 간 일관성 확보",
-        "한화생명 프로젝트에서 공통 컴포넌트 및 초기 개발환경 구축을 통해 WBS 대비 약 1개월 반 일정 단축에 기여",
+        "한화생명 프로젝트에서 공통 컴포넌트 및 초기 개발환경 구축으로 WBS 대비 약 1개월 반 일정 단축 기여",
+        "신한라이프 337개 화면 공통 가이드 적용 및 연계 채널 3개 추가 대응 완료",
     )),
 )
 
 STACK = (
-    ("AI 협업·자동화", "AI 기반 요구사항 정리·코드 검수·오류 분석·문서화, GitHub Actions, GitHub Pages, VitePress, pnpm, Turborepo"),
+    ("AI 협업·자동화", "AI 기반 요구사항 설계·코드 검수·오류 분석·문서화, GitHub Actions, GitHub Pages, VitePress, Python, WeasyPrint"),
     ("UI 개발", "React, Next.js, TypeScript, JavaScript, Vue, Thymeleaf"),
     ("스타일링", "CSS3, SCSS Modules, Tailwind CSS, 다크 모드 대응"),
     ("UI 라이브러리", "Radix UI, Vuetify"),
@@ -366,7 +373,7 @@ STACK = (
     ("모바일 앱", "Capacitor, Android Studio, Safe Area·뒤로 가기/종료·스플래시·APK 빌드"),
     ("표준·접근성", "웹 표준, KWCAG 2.2, 모바일 웹 접근성 2.2, 앱 접근성 2.2, KRDS, 시맨틱 마크업, Lighthouse"),
     ("반응형 UI", "반응형 웹, 모바일 웹, 크로스 브라우징"),
-    ("개발 환경·도구", "Vite, Node.js, pnpm, npm, Git, SVN, ESLint, Prettier"),
+    ("개발 환경·도구", "Vite, Turborepo, Node.js, pnpm, npm, Git, SVN, ESLint, Prettier"),
     ("테스트", "Vitest"),
     ("협업", "Jira, Confluence, Figma, PMS"),
 )
@@ -421,12 +428,15 @@ COMPANY_DETAILS = (
     )),
 )
 
-# (프로젝트명, 상황 및 과제, 해결 방법, 확인 가능한 결과)
 IMPROVEMENTS = (
+    ("Routine Challenger (개인 사이드 프로젝트)",
+     "별도 백엔드 없이 모바일 웹·Android 앱 동시 지원 및 AI 생성 코드의 품질 확보 필요",
+     "IndexedDB 로컬 저장소·JSON 백업, Turborepo 모노레포·Vitest 적용, Capacitor Android 네이티브 대응 및 직접 실행 검증·문서화",
+     "웹 배포 및 Android APK 빌드 완주, 모바일 웹·앱 접근성 2.2 및 다크 모드 구현"),
     ("한화생명 융자 차세대 시스템 구축",
      "반복되는 금융 업무 UI의 구현 방식과 화면별 처리 구조 정리 필요",
      "공통 컴포넌트 37종 설계·구현, 업무 로직 포함 7종의 데이터/UI 로직 분리",
-     "재사용 가능한 UI 구조 마련, WBS 대비 약 1개월 반 일정 단축에 기여"),
+     "재사용 가능한 UI 구조 마련, WBS 대비 약 1개월 반 일정 단축에 기여, Lighthouse 접근성 100점"),
     ("신한라이프 GA 영업지원시스템",
      "다수 모바일 화면의 UI 일관성 확보 필요",
      "기존 소스를 분석해 공통 컴포넌트와 UI 가이드 정리",
@@ -463,33 +473,42 @@ AWARDS = (
 )
 
 SELF_INTRO = (
-    ("좋아하는 일을 오래 하기 위해, 익숙한 영역 밖으로 나아가다", (
+    ("1. 좋아하는 일을 오래 하기 위해, 익숙한 영역 밖으로 나아가다", (
         "좋아하는 일을 오래 하고 싶었습니다.",
-        "돌이켜보면 저는 좋아하는 일을 계속하기 위해 오히려 제가 해오던 업무와 익숙한 영역 안에서만 다음을 찾으려 했던 것 같습니다.",
-        "하지만 이번 취업 활동을 통해 한 가지 사실을 새롭게 알게 되었습니다. 저는 특정 기술이나 업무 영역에 머무르는 사람이라기보다, 새로운 기술을 접하고 다양한 경험을 쌓으며 무언가를 만들어 가는 과정에서 즐거움과 몰입을 느끼는 사람이라는 것입니다.",
-        "처음 접하는 기술이나 익숙하지 않은 코드라고 해서 반드시 처음부터 모든 것을 이해해야 하는 것은 아니었습니다. 오랜 시간 다양한 프로젝트를 경험하며 조금씩 쌓아온 지식과 감각은 낯선 코드에서도 구조와 역할을 유추할 수 있는 기반이 되었습니다.",
-        "코드의 세부적인 구현을 모두 알지 못하더라도 전체적인 흐름과 각 단계의 역할을 이해하고 있다면, 필요한 부분을 찾아 배우고 AI의 도움을 받아 해결해 나갈 수 있었습니다.",
-        "실제로 AI를 활용해 개인 프로젝트를 진행하면서 개발에 대한 생각도 많이 달라졌습니다. 단순히 코드를 대신 작성해 주는 도구라고 생각했지만, 직접 사용하고 결과를 검증하는 과정을 거치면서 AI 시대에 필요한 역량에 대해 나름의 기준을 갖게 되었습니다.",
-        "첫째, 산출물은 AI가 만들 수 있지만, 명령과 테스트는 사람이 합니다.",
-        "원하는 결과를 얻으려면 무엇을 만들 것인지 명확하게 정의해야 합니다. AI가 만들어 낸 결과물이 의도대로 동작하는지 확인하고, 문제가 있다면 원인을 찾아 수정하도록 지시하는 것도 사람의 역할입니다. 결국 결과물의 방향과 완성도를 결정하는 것은 사람입니다.",
-        "둘째, 바이브 코딩은 누구나 할 수 있지만, 아무나 책임질 수는 없습니다.",
-        "코드를 생성하는 것과 그 코드가 실제 서비스에서 어떤 영향을 미치는지 판단하는 것은 다른 문제입니다. 오류와 예외 상황을 발견하고, 결과물의 품질과 완성도에 책임을 지려면 경험과 판단력이 필요합니다.",
-        "셋째, AI를 활용하더라도 전체 개발 프로세스를 경험한 사람과 그렇지 않은 사람의 차이는 큽니다.",
-        "요구사항 정의부터 설계, 구현, 테스트, 배포까지 전체 과정을 경험해 본 사람은 각 단계에서 무엇을 확인해야 하는지 알고 있습니다. 다음 단계에 어떤 문제가 발생할 수 있는지 예측하고, 문제가 생겼을 때 어디서부터 확인해야 하는지도 알고 있습니다. 이러한 경험은 AI를 더 정확하게 활용하는 기반이 됩니다.",
-        "넷째, AI가 대신하기 어려운 것은 사람이 오랜 시간 쌓아온 경험과 노하우입니다.",
-        "기술은 계속 바뀌고 새로운 도구는 등장하지만, 다양한 프로젝트에서 마주했던 문제와 해결 경험, 상황을 판단하는 감각은 단기간에 만들어지지 않습니다. 저는 그동안 쌓아온 경험이 새로운 기술을 받아들이고 활용하는 데에도 중요한 경쟁력이 된다고 생각합니다.",
-        "다섯째, 부족한 부분을 AI로 보완하고 잘 활용하는 것도 하나의 능력입니다.",
-        "저는 생각이나 의도를 말과 글로 표현하는 데 다소 서툰 편입니다. 그래서 제 생각을 더 명확하고 정확하게 전달하기 위해 AI를 활용합니다. AI가 제 생각을 대신하는 것이 아니라, 제가 전달하고 싶은 내용을 정리하고 표현하는 데 도움을 받는 것입니다.",
-        "모든 것을 잘할 필요는 없다고 생각합니다. 자신의 부족한 부분을 알고, 이를 보완할 수 있는 도구를 적절히 활용하는 것 역시 중요한 역량입니다. 결국 AI를 얼마나 잘 활용하느냐도 앞으로의 경쟁력이 될 수 있다고 생각합니다.",
-        "이런 경험을 통해 제가 깨달은 것은 새로운 기술을 배우는 데 반드시 정해진 경로나 경계가 있는 것은 아니라는 점입니다.",
-        "제가 해왔던 일과 다르더라도 두려워하기보다 먼저 이해하고, 필요한 것을 배우고, 직접 부딪혀 보려 합니다. 익숙하지 않은 환경에서도 지금까지 쌓아온 경험을 바탕으로 새로운 가능성을 만들어 갈 수 있다고 생각합니다.",
-        "앞으로도 한 가지 영역에만 머무르지 않고 다양한 기술과 업무를 경험하며 성장하고 싶습니다. 잘하는 것은 더 발전시키고 부족한 것은 새로운 도구와 경험으로 보완하면서, 변화하는 환경에 유연하게 적응하는 사람이 되고 싶습니다.",
-        "좋아하는 일을 오래 하기 위해, 익숙한 영역을 지키는 데 그치지 않고 새로운 영역으로 계속 나아가겠습니다.",
+        "돌이켜보면 저는 좋아하는 일을 계속하기 위해 오히려 제가 해오던 업무와 익숙한 영역 안에서만 다음을 찾으려 했던 것 같습니다. 13년 넘게 금융·공공·기업 분야의 웹 UI를 구축하며 안정적인 전문성을 쌓았지만, 변화하는 기술 환경 속에서 한 단계 더 성장하려면 익숙한 틀을 깨고 직접 부딪혀야 한다고 판단했습니다.",
+        "처음 접하는 기술이나 익숙하지 않은 코드라고 해서 반드시 처음부터 모든 것을 암기하듯 이해해야 하는 것은 아니었습니다. 오랜 시간 다양한 프로젝트를 경험하며 쌓아온 구조적 감각은 낯선 코드에서도 전체 흐름과 각 모듈의 역할을 유추할 수 있는 든든한 기반이 되었습니다.",
+        "세부 문법을 모두 외우지 않더라도 전체 아키텍처와 데이터 흐름을 이해하고 있다면, 필요한 부분을 찾아 학습하고 AI의 도움을 받아 실제 동작하는 서비스로 완성해 나갈 수 있었습니다. 웹 퍼블리싱에서 출발해 React·TypeScript·Turborepo 모노레포와 Capacitor 기반 Android 앱 빌드까지 직접 완주한 'Routine Challenger' 프로젝트는 그 확장 가능성을 확인한 경험이었습니다.",
+    )),
+    ("2. AI를 바라보는 관점: 도구는 AI가 다루고, 방향과 품질은 사람이 책임진다", (
+        "실제로 AI와 협업하여 개인 프로젝트를 기획·구현·배포하면서 개발과 AI 활용에 대한 명확한 기준을 세우게 되었습니다.",
+        "**첫째, 산출물은 AI가 만들 수 있지만, 명령과 테스트는 사람이 합니다.** 원하는 결과를 얻으려면 무엇을 왜 만들 것인지 요구사항을 명확히 정의해야 합니다. AI가 생성한 결과물이 의도대로 동작하는지 검증하고, 예외 상황과 오류를 찾아 수정하도록 지시하는 것 역시 사람의 역할입니다. 결국 프로덕트의 방향과 완성도를 결정하는 주체는 사람입니다.",
+        "**둘째, 바이브 코딩은 누구나 할 수 있지만, 아무나 책임질 수는 없습니다.** 코드를 빠르게 생성하는 것과 그 코드가 실제 사용자 환경에서 어떤 영향을 미치는지 판단하는 것은 전혀 다른 문제입니다. 잠재적인 결함을 발견하고 서비스의 품질과 유지보수성에 책임을 지려면 실무에서 다져진 경험과 판단력이 반드시 필요합니다.",
+        "**셋째, 전체 개발 프로세스를 경험한 사람과 그렇지 않은 사람의 차이는 큽니다.** 요구사항 정의부터 설계, 구현, 테스트, 배포까지 전체 사이클을 경험해 본 사람은 각 단계에서 무엇을 점검해야 하는지 알고 있습니다. 다음 단계에서 발생할 수 있는 병목을 예측하고 문제의 원인을 빠르게 좁혀 나갈 수 있기에, AI를 훨씬 더 정교하게 활용할 수 있습니다.",
+        "**넷째, 메타인지를 바탕으로 부족한 부분은 AI로 보완하고 강점은 극대화합니다.** 저는 생각이나 의도를 말과 글로 매끄럽게 풀어내는 데 다소 시간이 걸리는 편입니다. 그래서 제 생각을 더 명확하게 구조화하여 동료들에게 전달하기 위해 AI를 적극 활용합니다. AI에게 생각을 맡기는 것이 아니라, 제가 전달하고자 하는 핵심을 정제하는 도구로 삼아 협업의 정확도를 높이고 있습니다.",
+    )),
+    ("3. 앞으로의 방향: 검증된 UI 전문성에 유연한 기술 확장성을 더하다", (
+        "앞으로도 한 가지 영역에만 안주하지 않고, 제가 가진 13년 이상의 UI 개발·웹 접근성·공통 컴포넌트 설계 역량 위에 새로운 기술과 AI 협업 워크플로를 유연하게 결합해 나가고자 합니다.",
+        "잘하는 것은 더 깊이 발전시키고, 부족한 부분은 새로운 도구와 학습으로 빠르게 보완하면서 변화하는 개발 환경에서도 팀과 서비스에 실질적인 가치를 더하는 개발자로 성장하겠습니다.",
     )),
 )
 
 COVER_QUOTE = "좋아하는 일을 오래 하기 위해, 익숙한 영역 밖으로 나아가다"
 COVER_AI_NOTE = "AI는 구현 속도를 높이는 도구이고, 방향 설정·검증·품질 책임은 13년 실무 경험과 판단력이 완성합니다."
+
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def rich(value: str) -> str:
+    return _BOLD.sub(r"<b>\1</b>", esc(value))
+
+
+def ul(items) -> str:
+    return "<ul>" + "".join(f"<li>{rich(x)}</li>" for x in items) + "</ul>"
+
 
 CSS = r"""
 :root {
@@ -499,6 +518,9 @@ CSS = r"""
   --line: #d7e5f2;
   --accent: #2878e5;
   --soft: #eff7ff;
+  --teal: #0f766e;
+  --teal-bg: #f0fdfa;
+  --teal-line: #99f6e4;
 }
 
 @page {
@@ -540,7 +562,7 @@ ul { margin: 2px 0 3px; padding-left: 12px; }
 li { margin: 0 0 1.5px; padding-left: 1px; break-inside: avoid; page-break-inside: avoid; }
 
 section.doc-sec {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 section.page-start {
   break-before: page;
@@ -550,10 +572,10 @@ section.page-start {
 h2 {
   font-size: 10.2pt;
   color: var(--strong);
-  margin: 14px 0 6px;
-  padding: 3px 7px;
+  margin: 14px 0 8px;
+  padding: 3.5px 8px;
   background: linear-gradient(90deg, #edf5ff, #fff);
-  border-left: 3px solid var(--accent);
+  border-left: 3.5px solid var(--accent);
   break-after: avoid;
   page-break-after: avoid;
 }
@@ -580,7 +602,7 @@ h3 {
   color: #fff;
   padding: 9px 13px;
   border-radius: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -588,104 +610,31 @@ h3 {
 .banner .s { font-size: 8.2pt; font-weight: 700; margin-top: 2px; }
 .banner .meta { font-size: 7pt; text-align: right; line-height: 1.38; }
 
-.ai-page .ai-highlight {
-  border: 1.2px solid #7ab5f5;
-  border-left: 3.5px solid var(--accent);
-  border-radius: 5px;
-  padding: 5px 8px;
-  margin: 0 0 6px;
-  background: linear-gradient(100deg, #eff7ff, #f9fcff);
-  font-size: 7.3pt;
-  line-height: 1.32;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-.ai-page .ai-lead {
-  font-size: 7.5pt;
-  color: var(--strong);
-  margin: 0 0 3px;
-  font-weight: 700;
-}
-
-.app-cover {
-  min-height: 273.5mm;
+.part-banner {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  text-align: center;
-  border: 1.2px solid var(--line);
-  border-radius: 6px;
-  padding: 28px 24px;
-  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 55%);
+  background: linear-gradient(95deg, #1e3a8a, #2878e5);
+  color: #fff;
+  padding: 6px 11px;
+  border-radius: 4px;
+  margin-bottom: 10px;
   break-inside: avoid;
   page-break-inside: avoid;
-  break-after: page;
-  page-break-after: always;
+  break-after: avoid;
+  page-break-after: avoid;
 }
-.app-cover .cover-badge {
-  display: inline-block;
-  font-size: 7.5pt;
+.part-banner .part-num {
+  font-size: 7.2pt;
   font-weight: 700;
-  color: var(--accent);
-  background: #eaf3ff;
-  border: 1px solid #c7def8;
-  border-radius: 999px;
-  padding: 3px 11px;
-  margin-bottom: 14px;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 2px 7px;
+  border-radius: 3px;
 }
-.app-cover .cover-title {
-  font-size: 22pt;
+.part-banner .part-title {
+  font-size: 11.5pt;
   font-weight: 700;
-  color: var(--strong);
-  line-height: 1.2;
-  margin: 0 0 6px;
-}
-.app-cover .cover-role {
-  font-size: 10.2pt;
-  font-weight: 700;
-  color: var(--accent);
-  margin: 0 0 5px;
-}
-.app-cover .cover-tag {
-  font-size: 8.2pt;
-  color: var(--muted);
-  margin: 0 0 22px;
-}
-.app-cover .cover-lead {
-  font-size: 10pt;
-  font-weight: 700;
-  color: var(--strong);
-  padding: 10px 18px;
-  margin: 0 0 10px;
-  background: #eff7ff;
-  border-top: 2px solid var(--accent);
-  border-bottom: 2px solid var(--accent);
-  border-radius: 4px;
-  max-width: 100%;
-}
-.app-cover .cover-ai-note {
-  font-size: 8.2pt;
-  color: #475569;
-  line-height: 1.55;
-  margin: 0 0 22px;
-  max-width: 145mm;
-}
-.app-cover .cover-meta-box {
-  width: 100%;
-  max-width: 140mm;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 12px 10px;
-  font-size: 8.3pt;
-  line-height: 1.75;
-  text-align: center;
-}
-.app-cover .cover-meta-box > div {
-  margin-bottom: 2px;
-}
-.app-cover .cover-meta-box > div:last-child {
-  margin-bottom: 0;
 }
 
 .summary {
@@ -698,6 +647,94 @@ h3 {
 }
 .summary p { margin: 0 0 3.5px; }
 .summary p:last-child { margin: 0; }
+
+.featured-side {
+  border: 1.5px solid #2878e5;
+  border-left: 4px solid #2878e5;
+  border-radius: 5px;
+  padding: 7px 10px;
+  margin: 0 0 7px;
+  background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 35%);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.featured-side .badge-row {
+  margin-bottom: 3px;
+}
+.featured-side .badge {
+  display: inline-block;
+  background: #2878e5;
+  color: #fff;
+  font-size: 6.5pt;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+.featured-side .badge.sub {
+  background: #0f766e;
+}
+.featured-side .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.featured-side .name {
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+.featured-side .date {
+  font-size: 7pt;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.featured-side .desc {
+  font-size: 7.5pt;
+  color: var(--strong);
+  background: #eaf3ff;
+  padding: 3.5px 7px;
+  border-radius: 3px;
+  margin: 3px 0 4px;
+}
+
+.ai-philosophy {
+  border: 1.2px solid #93c5fd;
+  border-left: 3.5px solid #4567d9;
+  border-radius: 5px;
+  padding: 6px 9px;
+  margin: 0 0 7px;
+  background: #f8faff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.ai-philosophy .ai-title {
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 4px;
+}
+.ai-philosophy table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ai-philosophy td {
+  padding: 2.5px 4px;
+  vertical-align: top;
+  font-size: 7.2pt;
+  line-height: 1.32;
+  border-top: 1px solid #e2e8f0;
+}
+.ai-philosophy tr:first-child td {
+  border-top: none;
+}
+.ai-philosophy td:first-child {
+  width: 28%;
+  font-weight: 700;
+  color: var(--strong);
+}
 
 .card {
   border: 1px solid var(--line);
@@ -886,10 +923,10 @@ table.list tbody tr {
   page-break-inside: avoid;
 }
 
-table.improve-table th:nth-child(1) { width: 15%; }
-table.improve-table th:nth-child(2) { width: 25%; }
-table.improve-table th:nth-child(3) { width: 30%; }
-table.improve-table th:nth-child(4) { width: 30%; }
+table.improve-table th:nth-child(1) { width: 17%; }
+table.improve-table th:nth-child(2) { width: 23%; }
+table.improve-table th:nth-child(3) { width: 31%; }
+table.improve-table th:nth-child(4) { width: 29%; }
 
 .qa {
   border: 1px solid var(--line);
@@ -897,10 +934,15 @@ table.improve-table th:nth-child(4) { width: 30%; }
   padding: 7px 10px;
   margin-bottom: 6px;
   background: #fff;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 .qa h3 {
-  font-size: 9pt;
+  font-size: 8.8pt;
+  color: #1e3a8a;
   margin-bottom: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #e2e8f0;
   break-after: avoid;
   page-break-after: avoid;
 }
@@ -910,48 +952,31 @@ table.improve-table th:nth-child(4) { width: 30%; }
 .quote {
   color: #1f2937;
   font-weight: 700;
-  font-size: 9.6pt;
+  font-size: 9.2pt;
   margin: 0 0 7px;
-  padding: 5px 8px;
+  padding: 6px 9px;
   background: #f8fbff;
-  border-left: 3px solid #4567d9;
+  border-left: 3.5px solid #4567d9;
   break-after: avoid;
   page-break-after: avoid;
 }
+.quote .sub-q {
+  font-size: 7.6pt;
+  font-weight: 500;
+  color: #475569;
+  margin-top: 2px;
+}
 
-.portfolio-url {
-  padding: 6px 10px;
-  margin: 0 0 7px;
-  border: 1.2px solid #8fc1f4;
-  border-left: 3.5px solid #2878e5;
-  border-radius: 5px;
-  background: linear-gradient(100deg, #eff7ff, #f8fbff);
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-.portfolio-url .url-label {
-  font-size: 6.8pt;
-  font-weight: 700;
-  color: #64748b;
-  letter-spacing: 0.8px;
-  margin-bottom: 1px;
-}
-.portfolio-url .url-address {
-  font-size: 9pt;
-  font-weight: 700;
-  color: #2878e5;
-}
 .side-links {
-    margin-top: 5px;
-    padding-top: 4px;
-    border-top: 1px solid #d7e5f2;
-    font-size: 7pt;
-    font-weight: 700;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid #d7e5f2;
+  font-size: 7pt;
+  font-weight: 700;
 }
-
 .side-links a {
-    color: #2878e5;
-    text-decoration: underline;
+  color: #2878e5;
+  text-decoration: underline;
 }
 
 @media screen {
@@ -961,20 +986,6 @@ table.improve-table th:nth-child(4) { width: 30%; }
   body { width: auto; margin: 0; padding: 0; }
 }
 """
-
-_BOLD = re.compile(r"\*\*(.+?)\*\*")
-
-
-def esc(value: object) -> str:
-    return html.escape(str(value), quote=True)
-
-
-def rich(value: str) -> str:
-    return _BOLD.sub(r"<b>\1</b>", esc(value))
-
-
-def ul(items) -> str:
-    return "<ul>" + "".join(f"<li>{rich(x)}</li>" for x in items) + "</ul>"
 
 
 def build_css(footer: str) -> str:
@@ -986,6 +997,15 @@ def banner(title: str, sub: str, meta: str = "") -> str:
         f"<div class='banner'><div><div class='t'>{esc(title)}</div>"
         f"<div class='s'>{esc(sub)}</div></div>"
         f"<div class='meta'>{meta}</div></div>"
+    )
+
+
+def part_header(part_label: str, title: str) -> str:
+    return (
+        f"<div class='part-banner'>"
+        f"<span class='part-title'>{esc(title)}</span>"
+        f"<span class='part-num'>{esc(part_label)}</span>"
+        f"</div>"
     )
 
 
@@ -1047,8 +1067,80 @@ def stats_table() -> str:
         "KWCAG 2.2 · 모바일/앱 접근성 2.2 · 동양생명 품질인증 마크 획득</td>"
     )
     out += f"<td class='wide' colspan='2'>{esc(PRODUCTIVITY)}</td>"
-    out += "<td class='wide' colspan='2'>AI 협업 개발 · 사이드 프로젝트 · 공통 컴포넌트 · 단독 수행</td></tr></table>"
+    out += "<td class='wide' colspan='2'>Routine Challenger(웹·Android 앱) · AI 협업 개발 · 공통 컴포넌트 37종 · 단독 수행</td></tr></table>"
     return out
+
+
+def career_summary_table() -> str:
+    rows = "".join(
+        f"<tr><td>{esc(period)}</td><td><b>{esc(company)}</b></td><td>{esc(summary)}</td></tr>"
+        for period, company, summary in CAREER
+    )
+    return (
+        "<table class='list'>"
+        "<thead><tr><th style='width:22%'>재직 기간</th><th style='width:24%'>회사명</th><th style='width:54%'>주요 담당 업무</th></tr></thead>"
+        f"<tbody>{rows}</tbody></table>"
+    )
+
+
+def routine_challenger_card(*, compact: bool = False) -> str:
+    title, meta, desc, items, stack, links = ROUTINE_CHALLENGER
+    shown_items = items[:5] if compact else items
+    link_html = " &nbsp;|&nbsp; ".join(
+        f"<a href='{esc(url)}'>{esc(label)} ({esc(url.replace('https://', ''))})</a>"
+        for label, url in links
+    )
+    chips_html = "<div class='chips'>" + "".join(f"<span>{esc(x)}</span>" for x in stack) + "</div>"
+    return (
+        "<article class='featured-side'>"
+        "<div class='badge-row'>"
+        "<span class='badge'>대표 사이드 프로젝트</span>"
+        "<span class='badge sub'>웹 배포 &amp; Android APK 빌드 완료</span>"
+        "<span class='badge sub'>모바일 웹·앱 접근성 2.2</span>"
+        "</div>"
+        "<div class='head'>"
+        f"<div class='name'>▶ {esc(title)}</div>"
+        f"<div class='date'>{esc(meta)}</div></div>"
+        f"<div class='desc'>{esc(desc)}</div>"
+        f"{chips_html}"
+        f"{ul(shown_items)}"
+        f"<div class='side-links'>{link_html}</div>"
+        "</article>"
+    )
+
+
+def ai_philosophy_box() -> str:
+    rows = "".join(
+        f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>"
+        for k, v in AI_PRINCIPLES
+    )
+    return (
+        "<div class='ai-philosophy'>"
+        "<div class='ai-title'>AI 협업 개발 원칙 — 도구는 AI가 다루고, 방향·검증·품질은 실무 경험이 책임집니다</div>"
+        f"<table><tbody>{rows}</tbody></table>"
+        "</div>"
+    )
+
+
+def other_side_cards() -> str:
+    cards = []
+    for proj_title, meta, desc, items, stack, links in OTHER_SIDE_PROJECTS:
+        link_html = " &nbsp;|&nbsp; ".join(
+            f"<a href='{esc(url)}'>{esc(label)}</a>"
+            for label, url in links
+        )
+        chips_html = "<div class='chips'>" + "".join(f"<span>{esc(x)}</span>" for x in stack) + "</div>"
+        cards.append(
+            "<article class='card'><div class='head'>"
+            f"<div class='name'>▶ {esc(proj_title)}</div>"
+            f"<div class='date'>{esc(meta)}</div></div>"
+            f"<div class='summary-line'>{esc(desc)}</div>"
+            f"{chips_html}"
+            f"{ul(items)}"
+            f"<div class='side-links'>{link_html}</div>"
+            "</article>"
+        )
+    return "".join(cards)
 
 
 def competency_grid(start: int = 0, end: int | None = None) -> str:
@@ -1150,8 +1242,8 @@ def credentials_table() -> str:
 
 def self_intro_blocks() -> str:
     out = []
-    for _, paragraphs in SELF_INTRO:
-        body = "".join(f"<p>{rich(p)}</p>" for p in paragraphs)
+    for heading, paragraphs in SELF_INTRO:
+        body = f"<h3>{esc(heading)}</h3>" + "".join(f"<p>{rich(p)}</p>" for p in paragraphs)
         out.append(f"<section class='qa'>{body}</section>")
     return "".join(out)
 
@@ -1160,74 +1252,34 @@ def site_link() -> str:
     return f"<a href='{esc(SITE_URL)}'>{esc(SITE_LABEL)}</a>"
 
 
-
-def ai_and_side_section(title: str = "개인 사이드 프로젝트 및 AI 협업 개발") -> str:
-    cards = []
-
-    for proj_title, meta, items, links in SIDE_PROJECTS:
-        link_html = " · ".join(
-            f"<a href='{esc(url)}'>{esc(label)}</a>"
-            for label, url in links
-        )
-
-        cards.append(
-            "<article class='card'><div class='head'>"
-            f"<div class='name'>▶ {esc(proj_title)}</div>"
-            f"<div class='date'>{esc(meta)}</div></div>"
-            f"{ul(items)}"
-            f"<div class='side-links'>{link_html}</div>"
-            "</article>"
-        )
-
-    collab_box = (
-        "<div class='ai-highlight'>"
-        "<div class='ai-lead'>"
-        "AI 협업 개발 방식 — 실무 13년 이상 UI 개발 경험을 바탕으로 "
-        "기획·디자인·검수·테스트·개선 주도"
-        "</div>"
-        + ul(AI_COLLABORATION)
-        + "</div>"
-    )
-
+def ai_and_side_section(title: str = "핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발") -> str:
     return sec(
         title,
-        collab_box + "".join(cards),
-        extra_cls="ai-page",
-    )
-
-def application_cover() -> str:
-    """입사지원서 전용 표지."""
-    return (
-        "<section class='app-cover'>"
-        "<div class='cover-badge'>APPLICATION DOSSIER</div>"
-        f"<h1 class='cover-title'>{esc(NAME)} 입사지원서</h1>"
-        f"<div class='cover-role'>{esc(ROLE)}</div>"
-        f"<div class='cover-tag'>{esc(TAGLINE)}</div>"
-        f"<div class='cover-lead'>{esc(COVER_QUOTE)}</div>"
-        f"<div class='cover-ai-note'>{esc(COVER_AI_NOTE)}</div>"
-        "<div class='cover-meta-box'>"
-        f"<div><b>지원자:</b> {esc(NAME)}</div>"
-        f"<div><b>총 경력:</b> {esc(YEARS_LABEL)} (금융·보험·공공·기업·게임 SI 프로젝트 {esc(count_label())})</div>"
-        f"<div><b>핵심 강점:</b> 공통 컴포넌트 설계 · UI 파트 단독 수행 · KWCAG 2.2/KRDS 접근성 · AI 협업 개발</div>"
-        f"<div><b>온라인 포트폴리오:</b> {site_link()}</div>"
-        "</div>"
-        "</section>"
+        routine_challenger_card(compact=False) + ai_philosophy_box() + other_side_cards(),
     )
 
 
 def application_body() -> str:
-    """입사지원서: 표지, 지원자 요약·성과, 핵심 역량, 기술 스택, 학력·자격·수상."""
+    """입사지원서: 첫 페이지부터 핵심 요약·경력·기술 스택·핵심 역량·학력/자격을 일목요연하게 배치."""
+    head = (
+        "<section class='doc-sec'>"
+        + banner(f"{NAME} 입사지원서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
+        + h2("지원자 요약 및 핵심 성과")
+        + intro_box()
+        + stats_table()
+        + "</section>"
+    )
     return (
-        application_cover()
-        + sec("지원자 요약 및 핵심 성과", intro_box() + stats_table())
-        + sec("핵심 역량", competency_grid())
-        + sec("기술 스택", stack_table(), page_start=True)
+        head
+        + sec("재직 경력 요약", career_summary_table())
+        + sec("기술 스택", stack_table())
+        + sec("핵심 역량", competency_grid(), page_start=True)
         + sec("학력 · 자격 · 교육 · 수상", education_table() + credentials_table())
     )
 
 
 def career_detail_body() -> str:
-    """상세경력기술서: 통합 회사 경력, 대표 프로젝트 상세, 문제 해결 사례, 전체 프로젝트 목록."""
+    """상세경력기술서: Routine Challenger 및 AI 협업 개발을 최상단 핵심 섹션으로 전면 배치."""
     head = (
         "<section class='doc-sec'>"
         + banner(f"{NAME} 상세경력기술서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
@@ -1237,47 +1289,71 @@ def career_detail_body() -> str:
     )
     return (
         head
-        + unified_career_section("회사 경력 및 담당 업무 상세")
-        + sec("대표 프로젝트 및 성과", featured_cards())
+        + ai_and_side_section("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
+        + sec("대표 실무 프로젝트 및 성과", featured_cards(), page_start=True)
         + sec("문제 해결 및 업무 개선 사례", improvement_table(), page_start=True)
-        + sec(f"전체 프로젝트 이력 ({count_label()})", project_table(), page_start=True)
-    )
-
-
-def portfolio_body() -> str:
-    """포트폴리오: 개인 사이드 프로젝트 및 AI 협업 개발 + 대표 구현 프로젝트 + 전체 프로젝트 이력."""
-    head = (
-        "<section class='doc-sec'>"
-        + banner("프로젝트 포트폴리오", f"{NAME} | {ROLE}", esc(TAGLINE))
-        + "<div class='portfolio-url'><div class='url-label'>온라인 포트폴리오</div>"
-        + f"<a class='url-address' href='{esc(SITE_URL)}'>{esc(SITE_URL)}</a></div>"
-        + stats_table()
-        + "</section>"
-    )
-    return (
-        head
-        + ai_and_side_section("개인 사이드 프로젝트 및 AI 협업 개발")
-        + sec("대표 프로젝트 및 성과", featured_cards())
+        + unified_career_section("회사 경력 및 담당 업무 상세")
         + sec(f"전체 프로젝트 이력 ({count_label()})", project_table(), page_start=True)
     )
 
 
 def cover_letter_body() -> str:
-    """자기소개서: 경력 동기, AI 협업 관점, 성장 방향 중심."""
+    """자기소개서: 도전 계기, AI를 바라보는 4가지 핵심 기준, 향후 성장 방향을 명확한 소제목으로 구조화."""
     head = (
         "<section class='doc-sec'>"
         + banner(f"{NAME} 자기소개서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
-        + f"<div class='quote'>{esc(COVER_QUOTE)}</div>"
+        + f"<div class='quote'>“{esc(COVER_QUOTE)}”<div class='sub-q'>{esc(COVER_AI_NOTE)}</div></div>"
         + "</section>"
     )
     return head + self_intro_blocks()
 
 
+def integrated_body() -> str:
+    """통합본: 입사지원서 + 상세경력기술서 + 자기소개서를 중복 배너·통계 없이 하나의 흐름으로 통합."""
+    part1_head = (
+        "<section class='doc-sec'>"
+        + banner(f"{NAME} 입사지원서 · 경력기술서 · 자기소개서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
+        + part_header("PART 01 · APPLICATION", "입사지원서")
+        + h2("지원자 요약 및 핵심 성과")
+        + intro_box()
+        + stats_table()
+        + "</section>"
+    )
+    part1 = (
+        part1_head
+        + sec("재직 경력 요약", career_summary_table())
+        + sec("기술 스택", stack_table())
+        + sec("핵심 역량", competency_grid(), page_start=True)
+        + sec("학력 · 자격 · 교육 · 수상", education_table() + credentials_table())
+    )
+    part2 = (
+        "<section class='doc-sec page-start'>"
+        + part_header("PART 02 · CAREER DETAIL", "상세경력기술서")
+        + h2("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
+        + routine_challenger_card(compact=False)
+        + ai_philosophy_box()
+        + other_side_cards()
+        + "</section>"
+        + sec("대표 실무 프로젝트 및 성과", featured_cards(), page_start=True)
+        + sec("문제 해결 및 업무 개선 사례", improvement_table(), page_start=True)
+        + unified_career_section("회사 경력 및 담당 업무 상세")
+        + sec(f"전체 프로젝트 이력 ({count_label()})", project_table(), page_start=True)
+    )
+    part3 = (
+        "<section class='doc-sec page-start'>"
+        + part_header("PART 03 · COVER LETTER", "자기소개서")
+        + f"<div class='quote'>“{esc(COVER_QUOTE)}”<div class='sub-q'>{esc(COVER_AI_NOTE)}</div></div>"
+        + "</section>"
+        + self_intro_blocks()
+    )
+    return part1 + part2 + part3
+
+
 DOCUMENTS: dict[str, tuple[str, str, callable]] = {
     "application": ("입사지원서", "입사지원서", application_body),
     "career_detail": ("상세경력기술서", "상세경력기술서", career_detail_body),
-    "portfolio": ("포트폴리오", "포트폴리오", portfolio_body),
     "cover_letter": ("자기소개서", "자기소개서", cover_letter_body),
+    "integrated": ("입사지원서_통합본", "입사지원서 · 상세경력기술서 · 자기소개서", integrated_body),
 }
 
 
