@@ -22,8 +22,8 @@ UI 파트 단독 수행 경험을 바탕으로 화면 구현부터 품질 검수
 
 **📅 유형** 개인 사이드 프로젝트  
 **👨‍💻 역할** 기획·콘텐츠 구조화·개발환경 구성·배포  
-**🔗 결과물** https://janghong-jun.github.io/resume/  
-**🔗 소스 코드** https://github.com/janghong-jun/resume  
+**🔗 결과물** [바로가기](https://janghong-jun.github.io/resume/)  
+**🔗 소스 코드** [바로가기](https://github.com/janghong-jun/resume)  
 
 - Markdown을 원본 콘텐츠로 사용해 이력서 내용을 작성·관리하는 구조 설계
 - VitePress 기반 정적 웹사이트로 구성해 온라인 이력서 구축
@@ -37,7 +37,7 @@ UI 파트 단독 수행 경험을 바탕으로 화면 구현부터 품질 검수
 
 **📅 유형** 개인 사이드 프로젝트  
 **👨‍💻 역할** 문서 생성 과정 설계 및 자동화 구현  
-**🔗 소스 코드** https://github.com/janghong-jun/resume  
+**🔗 소스 코드** [바로가기](https://github.com/janghong-jun/resume)  
 
 - Markdown으로 관리하는 이력서 콘텐츠와 별도로 PDF 출력물을 생성하는 Python 스크립트 개발
 - 반복적인 문서 편집 및 PDF 출력 과정을 코드로 실행할 수 있도록 구성
@@ -50,8 +50,8 @@ UI 파트 단독 수행 경험을 바탕으로 화면 구현부터 품질 검수
 
 **📅 유형** 개인 사이드 프로젝트  
 **👨‍💻 역할** 서비스 방향·요구사항 정리·AI 작업 지시·결과 검수·테스트·세부 수정  
-**🔗 결과물** https://janghong-jun.github.io/RoutineChallenger/  
-**🔗 소스 코드** https://github.com/janghong-jun/RoutineChallenger  
+**🔗 결과물** [바로가기](https://janghong-jun.github.io/RoutineChallenger/)  
+**🔗 소스 코드** [바로가기](https://github.com/janghong-jun/RoutineChallenger)  
 **📱 결과물** Android APK 빌드 완료  
 **♿ 접근성·사용성** 모바일 웹 접근성 2.2 · 앱 접근성 2.2 · 다크 모드 지원
 
