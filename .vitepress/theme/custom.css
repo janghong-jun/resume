@@ -80,6 +80,14 @@
   margin: 12px 0;
   padding-left: 24px;
 }
+.vp-doc li:has(> ul) {
+  /* margin-top: 8px !important; */
+}
+
+.vp-doc li > ol,
+.vp-doc li > ul {
+  margin-top: 0;
+}
 
 .vp-doc li {
   margin: 0;
